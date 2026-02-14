@@ -2,50 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>MWC 2026 – Amdocs | Truck Unload Tick List</title>
 <style>
 :root {
-  --bg:#0b0c10; --card:#14161c; --muted:#9aa3b2; --text:#eef2ff; --line:#232835; --accent:#3b82f6;
+  --bg:#0b0c10; --card:#14161c; --muted:#9aa3b2; --text:#eef2ff; --line:#232835;
+  --good:#1f8a5b; --warn:#8a1f3b;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{position:sticky;top:0;z-index:5;background:rgba(11,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 14px 10px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+header{position:sticky;top:0;z-index:10;background:rgba(11,12,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 14px 10px;}
 h1{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:.2px}
 .sub{color:var(--muted);font-size:12px;line-height:1.35}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-input[type="search"]{flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1117;color:var(--text);outline:none}
+input[type="search"]{flex:1;min-width:210px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1117;color:var(--text);outline:none}
 button{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1117;color:var(--text);cursor:pointer}
 button:hover{filter:brightness(1.08)}
-button.danger{border-color:#4a1b1b;background:#1a0f10;color:#ffd7d7}
+button.danger{border-color:rgba(138,31,59,.6);background:rgba(138,31,59,.18)}
 main{padding:12px 14px 90px}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
-summary{list-style:none;padding:12px 12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary{list-style:none;padding:12px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
 .secTitle{font-weight:800;font-size:14px}
-.secMeta{color:var(--muted);font-size:12px;white-space:nowrap}
+.secMeta{color:var(--muted);font-size:12px}
 .items{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:32px 54px 1fr;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid rgba(35,40,53,.6)}
 .item:first-child{border-top:none}
 .qty{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
 .desc{font-size:13px;line-height:1.25}
-.desc.checked{text-decoration:line-through;color:#7c8394}
-.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:8px}
-.footerBar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,12,16,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.progressWrap{flex:1}
-.progressText{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:10px}
-.progress{height:10px;border-radius:999px;background:#0f1117;border:1px solid var(--line);overflow:hidden}
-.progress > div{height:100%;width:0%;background:var(--accent)}
-.small{font-size:12px;color:var(--muted)}
-a{color:var(--accent)}
+.mini{color:var(--muted);font-size:11px;margin-left:6px}
+.checked .desc{text-decoration:line-through;color:#b7bdc8}
+footer{position:fixed;left:0;right:0;bottom:0;background:rgba(11,12,16,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.pill{font-size:12px;color:var(--muted)}
+small a{color:inherit}
 </style>
 </head>
 <body>
 <header>
   <h1>MWC 2026 – Amdocs | Truck Unload Tick List</h1>
-  <div class="sub">Built from “Project Picking List – MWC 2026 – Amdocs” (PDF). Progress saves on this device.</div>
+  <div class="sub">Built from “Project Picking List – MWC 2026 – Amdocs” (PDF). <b>Logistics/contract lines removed.</b> Progress saves on this device.</div>
   <div class="row">
-    <input id="q" type="search" placeholder="Search (e.g. MX40, UPAD4, HDMI, clamp…)" />
+    <input id="q" type="search" placeholder="Search (e.g. MX40, PixelHue, HDMI, UPAD4...)" />
     <button id="expand">Expand all</button>
     <button id="collapse">Collapse all</button>
     <button id="export">Export checked CSV</button>
@@ -55,97 +52,106 @@ a{color:var(--accent)}
 
 <main id="app"></main>
 
-<div class="footerBar">
-  <div class="progressWrap">
-    <div class="progressText">
-      <span id="progLabel">0 / 0 checked</span>
-      <span class="small" id="filteredLabel"></span>
-    </div>
-    <div class="progress"><div id="bar"></div></div>
-  </div>
-</div>
+<footer>
+  <div class="pill" id="overall">0 / 0 checked</div>
+  <div class="pill">Tip: Add to Home Screen on iPhone for “app mode”.</div>
+</footer>
 
 <script>
-const DATA = [{"section": "00) General / Unsorted", "items": [{"qty": 14013908, "desc": "Venue:Fira Gran Via"}, {"qty": 1, "desc": "AV Technician - Install"}, {"qty": 5, "desc": "Flight - Spain - Barcelona"}, {"qty": 28, "desc": "Hotel Night - Spain - Barcelona"}, {"qty": 2, "desc": "LED Technician - Derig"}, {"qty": 1, "desc": "LED Technician - Install"}, {"qty": 1, "desc": "LED Technician - Install (Early)"}, {"qty": 35, "desc": "Per Diem (PD's)"}, {"qty": 2, "desc": "Tech Crew"}, {"qty": 2, "desc": "Tech Crew - Derig"}, {"qty": 6, "desc": "Transfers International"}]}, {"section": "01) Corner Mounted Cube Option 6 Sides 2.5m x 2.5m x 20.51m) Corner Mounted Cube Option 6 Sides 2.5m x 2.5m x 2.5m", "items": [{"qty": 1, "desc": "LED Aperture Brackets"}, {"qty": 120, "desc": "M10 Bolt (30mm)"}, {"qty": 54, "desc": "UPAD4 1.9mm HOB Straight Panel"}, {"qty": 96, "desc": "UPAD4-C 1.9mm HOB Corner Panel"}, {"qty": 2, "desc": "Novastar MX40 Pro LED Controller"}, {"qty": 1, "desc": ".Amplifiers"}, {"qty": 1, "desc": ".Analogue Mixing Desk"}, {"qty": 1, "desc": ".Audio Cable Box - Large"}, {"qty": 1, "desc": ".Audio Cable Box - Medium"}, {"qty": 1, "desc": ".Audio Cable Box - Small"}, {"qty": 1, "desc": ".Digital Mixing Desk"}, {"qty": 1, "desc": ".Mic Stand"}, {"qty": 1, "desc": ".PC Balance Box"}, {"qty": 4, "desc": ".Speakers"}, {"qty": 1, "desc": ".Wired Microphones"}, {"qty": 1, "desc": ".Wireless Microphones"}, {"qty": 1, "desc": ".iPad 4 Black 32GB (iOS v10.3.3 MAX)"}, {"qty": 1, "desc": ".Small WIFI Network"}, {"qty": 4, "desc": "Bracket E3 Horizontal Bracket (Wall Mount) -"}, {"qty": 4, "desc": "Bracket E3 Pole Adapter for swivel mount -"}, {"qty": 4, "desc": "Bracket E3 Swivel Bracket - Z5032"}, {"qty": 4, "desc": "Bracket Speaker E3 Fixing Plate"}, {"qty": 1, "desc": "Cable Audio XLR 10m"}, {"qty": 3, "desc": "Cable Power C13 IEC Kettle 2m"}, {"qty": 4, "desc": "Clamp 48-51mm 100Kg"}, {"qty": 1, "desc": "Equaliser 2 Channel 30 Band"}, {"qty": 4, "desc": "Rigging Eyelet M8"}, {"qty": 4, "desc": "Safety Chain"}, {"qty": 2, "desc": "Cable Audio Insert"}, {"qty": 1, "desc": "Cable Power C13 IEC Kettle 2m"}, {"qty": 1, "desc": "iPad 4 Black 32GB"}, {"qty": 1, "desc": "PoE Injector Universal IEC Powered"}, {"qty": 1, "desc": "Router TP-Link TL-R860 8 Port - DSL"}, {"qty": 1, "desc": "Switch 8 Port TP-Link TL-SG1008D Gigabit"}, {"qty": 1, "desc": "Wi-Fi Access Point Internal Ruckus 7363"}, {"qty": 1, "desc": "Metalwork"}]}, {"section": "02) 3x Flying Hollow Squares (8m x 8m) (6m x 6m) (4m x 40m2)) 3x Flying Hollow Squares (8m x 8m) (6m x 6m) (4m x 4m)", "items": [{"qty": 4, "desc": "200m 4 Core Neutrik opticalCON Advanced"}, {"qty": 16, "desc": "Cable Fibre SM (OS1/OS2) Duplex LC > LC 5m"}, {"qty": 4, "desc": "Euro Reg Safety Chain (Black)"}, {"qty": 8, "desc": "Peli Case, with 1 x Neutrik opticalCON QUAD"}, {"qty": 4, "desc": "CTV10-S Novastar"}, {"qty": 40, "desc": "Rigging 3 1/4 Tonne Shackle"}, {"qty": 16, "desc": "GAK FLEX/ ORPTECH (Brown Tag) 2m Round"}, {"qty": 3, "desc": "GAK FLEX/ ORPTECH 2m Round Sling Steel"}, {"qty": 21, "desc": "ORPTECH (Black) 2m ; 2Tonne Round Sling"}, {"qty": 106, "desc": "UPAD4 1.9mm HOB Straight Panel"}, {"qty": 4, "desc": "UPAD4-C 1.9mm HOB Corner Panel"}]}, {"section": "03) 16.5 x 5.5m Logo & Curved LED (335 Panels Total) 03) 16.5 x 5.5m Logo & Curved LED (335 Panels Total)", "items": [{"qty": 100, "desc": "LED Aperture Brackets"}, {"qty": 200, "desc": "M10 Bolt (30mm)"}, {"qty": 8, "desc": "MCTRL 4K LED Controller"}, {"qty": 1, "desc": "Pixera Zero Dual Media Server"}, {"qty": 2, "desc": "Rackmount Pixera two Media Server"}, {"qty": 65, "desc": "UPAD4-C Straight Latch"}, {"qty": 235, "desc": "UPAD4 1.9mm HOB Straight Panel"}, {"qty": 81, "desc": "UPAD4-C 1.9mm HOB Corner Panel"}, {"qty": 65, "desc": "UPAD4-S 1.9mm HOB Curve Panel"}, {"qty": 1, "desc": "27\" LG 27US500-W 4K UI-2"}, {"qty": 1, "desc": "Keyboard/Mouse Wireless Logitech MK270"}, {"qty": 12, "desc": "SFP+ Yellow 10G-LR Single mode 10Gbps"}, {"qty": 25, "desc": "UPAD4-C Straight Catch"}, {"qty": 1, "desc": "UPAD4-C Straight Latch"}, {"qty": 1, "desc": "UPS Riello 1100VA Vision Rackmount"}]}, {"section": "04) LED Wall 1.9mm 1.5m x 2m 04) LED Wall 1.9mm 1.5m x 2m", "items": [{"qty": 12, "desc": "LED Aperture Brackets"}, {"qty": 12, "desc": "M10 Bolt (30mm)"}, {"qty": 32, "desc": "UPAD4 1.9mm Straight Panel"}]}, {"section": "05) Control Equipment 05) Control Equipment", "items": [{"qty": 1, "desc": "Camera Birddog P200 PTZ HD"}, {"qty": 1, "desc": "Mains Distribution 400a Powerlock 48way"}, {"qty": 1, "desc": "SFP+ Novastar LR-SM 10G 1310nm 10km DDM"}, {"qty": 1, "desc": "SFP+ Yellow 10G-LR Single mode 10Gbps"}]}, {"section": "06) Ground Floor Demo (Corner of Booth) 06) Ground Floor Demo (Corner of Booth)", "items": [{"qty": 2, "desc": "85'' Screen Samsung UEDU7100 4k"}, {"qty": 1, "desc": "Amplifier Lepy LP2024A+"}, {"qty": 2, "desc": "Laptop Dell Precision 3591"}, {"qty": 2, "desc": "Speaker Ceiling Adastra EC56V 5.25\""}, {"qty": 2, "desc": "Keyboard/Mouse Wireless Logitech MK330"}]}, {"section": "07) Demo Room 1 07) Demo Room 1", "items": [{"qty": 2, "desc": "55'' Samsung AU7100 4k"}, {"qty": 2, "desc": "Amplifier Lepy LP2024A+"}, {"qty": 3, "desc": "Laptop Dell Precision 3591"}, {"qty": 1, "desc": "Accessories PC Audio Balance Box"}, {"qty": 1, "desc": "Presentation Mouse Logitech"}, {"qty": 1, "desc": "Presentation Mouse Logitech R400"}, {"qty": 2, "desc": "Speaker Ceiling Adastra EC56V 5.25\""}, {"qty": 1, "desc": "Remote Samsung"}]}, {"section": "08) Screen on Pilar (Podcast) 08) Screen on Pilar (Podcast)", "items": [{"qty": 1, "desc": "43'' Screen Samsung SMHG43AU800EE 4K"}, {"qty": 1, "desc": "HDMI, USB & Audio over Cat6 KVM Receiver -"}, {"qty": 1, "desc": "HDMI, USB & Audio over Cat6 KVM Transmitter"}, {"qty": 1, "desc": "Lindy KVM 12v PSU"}]}, {"section": "09) Amdocs & Co 09) Amdocs & Co", "items": [{"qty": 4, "desc": "43'' Touchscreen Iiyama T4362AS-B1"}, {"qty": 4, "desc": "Amplifier Lepy LP2024A+"}, {"qty": 4, "desc": "Laptop Dell Precision 3591"}, {"qty": 1, "desc": "Accessories PXB Balance Box"}, {"qty": 4, "desc": "Speaker Ceiling Adastra EC56V 5.25\""}]}, {"section": "11) Meeting Rooms (x5) 11) Meeting Rooms (x5)", "items": [{"qty": 4, "desc": "55\" Screen Panasonic TX-55DX650B Silver 4K"}, {"qty": 1, "desc": "65\" Screen Samsung UE65AU7020"}, {"qty": 3, "desc": "Dongle Anker USB C - HDMI,Cat 5,USB A/C"}, {"qty": 2, "desc": "Dongle UGREEN USB C - HDMI,Cat 5,USB A/C"}]}, {"section": "12) CEO Room 12) CEO Room", "items": [{"qty": 1, "desc": "70\" Screen Samsung AU7100"}, {"qty": 1, "desc": "82\" Screen Samsung UE82NU8000"}, {"qty": 0, "desc": "82\" not required anymore"}]}, {"section": "13) Upstairs Meeting Rooms (x3) 13) Upstairs Meeting Rooms (x3)", "items": [{"qty": 3, "desc": "55\" Screen Panasonic TX-55DX600B Black 4K"}, {"qty": 3, "desc": "Dongle Anker USB C - HDMI,Cat 5,USB A/C"}]}, {"section": "14) Podcast Screen & Lighting 14) Podcast Screen & Lighting", "items": [{"qty": 1, "desc": "49\" Screen Samsung UE49NU7100 4K"}]}, {"section": "15) Content Team 24\" Screens 15) Content Team 24\" Screens", "items": [{"qty": 4, "desc": "24\" Screen iiyama E2482HS-B1"}]}, {"section": "16) Network Cable 16) Network Cable", "items": [{"qty": 10, "desc": ".Cat5 Cable Box 305m"}, {"qty": 1, "desc": "RJ45 CAT5e Glass Ends 50 pack IT"}]}, {"section": "18) LED Cube Pre Build & Hollow Squares Pre Build 18) LED Cube Pre Build & Hollow Squares Pre Build", "items": [{"qty": 1, "desc": "Pre-Production Day"}]}, {"section": "19) Spares & Large Wall Chasis 19) Spares & Large Wall Chasis", "items": [{"qty": 4, "desc": "Amplifier Lepy LP2024A+"}, {"qty": 9, "desc": "Dongle Anker USB C - HDMI,Cat 5,USB A/C"}, {"qty": 1, "desc": "Dongle UGREEN USB C - HDMI,Cat 5,USB A/C"}, {"qty": 1, "desc": "HDMI, USB & Audio over Cat6 KVM Receiver -"}, {"qty": 1, "desc": "HDMI, USB & Audio over Cat6 KVM Transmitter"}, {"qty": 1, "desc": "Lindy KVM 12v PSU"}, {"qty": 4, "desc": "HDMI, USB & Audio over Cat6 KVM Receiver -"}, {"qty": 4, "desc": "HDMI, USB & Audio over Cat6 KVM Transmitter"}, {"qty": 4, "desc": "Lindy KVM 12v PSU"}, {"qty": 4, "desc": "Laptop Dell Precision 3591"}, {"qty": 40, "desc": "UPAD4-S 1.9mm HOB Curve Panel"}, {"qty": 50, "desc": "UPAD4 2.6mm Straight Panel"}, {"qty": 1, "desc": "Scaff Tower 2.5m Trap Platform"}, {"qty": 8, "desc": "Scaff Tower Horizontal Brace 2.5m (RED)"}, {"qty": 2, "desc": "Scaff Tower narrow 4 rung half frame"}, {"qty": 2, "desc": "Scaff Tower narrow 8 rung"}, {"qty": 4, "desc": "Scaff Tower Outrigger"}, {"qty": 4, "desc": "Scaff Tower Wheel"}, {"qty": 1, "desc": "43'' Screen Samsung QE43LS03BGUXXU 4k"}, {"qty": 1, "desc": "49\" Screen Samsung UE49NU7100 4K"}, {"qty": 1, "desc": "FC Site Box AV"}, {"qty": 1, "desc": "PoE Injector Universal IEC Powered"}, {"qty": 1, "desc": "Router TP-Link TL-R860 8 Port - DSL"}, {"qty": 1, "desc": "Switch 8 Port TP-Link TL-SG1008D Gigabit"}, {"qty": 1, "desc": "Wi-Fi Access Point Internal Ruckus 7363"}, {"qty": 5, "desc": "Cable Passive USB Extension 2m"}, {"qty": 5, "desc": "Cable USB Extension Active - 5m"}, {"qty": 5, "desc": "Cable USB Extension Active 10m"}, {"qty": 3, "desc": "Cable USB Extension Active 20m"}, {"qty": 4, "desc": "Cable USB Extension Passive - 5m"}, {"qty": 7, "desc": "Cable Video DisplayPort 2m"}, {"qty": 5, "desc": "Cable Video DisplayPort 5m"}, {"qty": 5, "desc": "Cable Video DVI 10m"}, {"qty": 7, "desc": "Cable Video DVI 2m"}, {"qty": 7, "desc": "Cable Video DVI 5m"}, {"qty": 15, "desc": "Cable Video HDMI 10m"}, {"qty": 10, "desc": "Cable Video HDMI 2m"}, {"qty": 15, "desc": "Cable Video HDMI 5m"}, {"qty": 5, "desc": "Cable Video USB A > A"}, {"qty": 5, "desc": "Cable Video USB A > B"}, {"qty": 1, "desc": "FC Trunk 50kg"}, {"qty": 5, "desc": "Keyboard/Mouse Wireless Logitech MK330"}, {"qty": 1, "desc": "43'' Screen Samsung SMHG43AU800EE 4K"}, {"qty": 1, "desc": "Cable Power 13A 4 way 2m"}, {"qty": 1, "desc": "Cable Power C7 IEC Figure of 8 5m"}, {"qty": 1, "desc": "Cable Video HDMI 5m"}, {"qty": 1, "desc": "Remote Samsung"}, {"qty": 1, "desc": "LED Aluvision Vacuum Module Removal Tool"}, {"qty": 1, "desc": "Nick Beresford - Production Case"}, {"qty": 1, "desc": "PSU Absen Vacuum Module Removal Tool"}, {"qty": 1, "desc": "UPAD4 2.6mm Straight Panel"}]}, {"section": "20) Additional Kit Charge 20) Additional Kit Charge", "items": []}, {"section": "21) Pixel Hue, Small Wi-Fi Kit & 63A 3Ph Distro 21) Pixel Hue, Small Wi-Fi Kit & 63A 3Ph Distro", "items": [{"qty": 0, "desc": ".Bubble Wrap Roll"}, {"qty": 1, "desc": "Mains Distribution 63a 3ph > 18x 16a 1ph / 3x"}, {"qty": 1, "desc": "PoE Injector Universal IEC Powered"}, {"qty": 1, "desc": "RJ45 CAT5e Glass Ends 50 pack IT"}, {"qty": 1, "desc": "Router TP-Link TL-R860 8 Port - DSL"}, {"qty": 1, "desc": "Switch 8 Port TP-Link TL-SG1008D Gigabit"}, {"qty": 1, "desc": "Wi-Fi Access Point Internal Ruckus 7363"}]}, {"section": "22) Additional Kit 22) Additional Kit", "items": [{"qty": 5, "desc": "LED 49\" LG 49UT640S0ZA Black"}, {"qty": 1, "desc": "Amplifier Lepy LP2024A+"}, {"qty": 4, "desc": "Media Player MyPin 4k"}, {"qty": 4, "desc": "PSU Media Player MyPin 4k"}, {"qty": 4, "desc": "Remote Media PlayerMyPin 4k"}, {"qty": 4, "desc": "Sensor Media Player MyPIN"}, {"qty": 4, "desc": "USB Memory Stick 8GB WH"}, {"qty": 1, "desc": "Microphone Lecturn/Table AKG GN30 Wired"}, {"qty": 1, "desc": "Mixing Desk Soundcraft Spirit Notepad 4ch"}, {"qty": 1, "desc": "Accessories PXB Balance Box"}, {"qty": 2, "desc": "Speaker Ceiling Adastra EC56V 5.25\""}, {"qty": 3, "desc": "Stream Deck Mini Elgato"}, {"qty": 1, "desc": "Cost of Sales - Unistrut"}]}, {"section": "23) Touchscreens 23) Touchscreens", "items": [{"qty": 2, "desc": "86\" Touchscreen iiyama TE8668MIS-B1AG"}, {"qty": 5, "desc": "UPAD4 1.9mm HOB Straight Panel"}, {"qty": 1, "desc": "UPAD4 1.9mm HOB Straight Panel"}, {"qty": 17, "desc": "UPAD4-C 1.9mm HOB Corner Panel"}, {"qty": 1, "desc": "Ladder Step Ladder Yellow 1.12m"}, {"qty": 1, "desc": "Ladder Zarges 40230 12 Rung (3.6m - 8.6m)"}, {"qty": 1, "desc": "Cable Power C13 IEC Kettle 2m"}, {"qty": 1, "desc": "Router pfSense Netgate SG-3100 IP Gateway"}, {"qty": 1, "desc": "Wi-Fi Access Point Internal Ruckus 7363"}]}];
+const SECTIONS = [{"title": "01) Corner Mounted Cube Option 6 Sides 2.5m x 2.5m x 2.5m", "items": [{"desc": "LED Aperture Brackets", "qty": 1}, {"desc": "M10 Bolt (30mm)", "qty": 120}, {"desc": "UPAD4 1.9mm HOB Straight Panel", "qty": 54}, {"desc": "UPAD4-C 1.9mm HOB Corner Panel", "qty": 96}, {"desc": "Novastar MX40 Pro LED Controller", "qty": 2}, {"desc": ".Amplifiers", "qty": 1}, {"desc": ".Analogue Mixing Desk", "qty": 1}, {"desc": ".Audio Cable Box - Large", "qty": 1}, {"desc": ".Audio Cable Box - Medium", "qty": 1}, {"desc": ".Audio Cable Box - Small", "qty": 1}, {"desc": ".Digital Mixing Desk", "qty": 1}, {"desc": ".Mic Stand", "qty": 1}, {"desc": ".PC Balance Box", "qty": 1}, {"desc": ".Speakers", "qty": 4}, {"desc": ".Wired Microphones", "qty": 1}, {"desc": ".Wireless Microphones", "qty": 1}, {"desc": ".iPad 4 Black 32GB (iOS v10.3.3 MAX)", "qty": 1}, {"desc": ".Small WIFI Network", "qty": 1}, {"desc": "Bracket E3 Swivel Bracket  - Z5032", "qty": 4}, {"desc": "Bracket Speaker E3 Fixing Plate", "qty": 4}, {"desc": "Cable Audio XLR 10m", "qty": 1}, {"desc": "Cable Power C13 IEC Kettle 2m", "qty": 3}, {"desc": "Clamp 48-51mm 100Kg", "qty": 4}, {"desc": "Equaliser 2 Channel 30 Band", "qty": 1}, {"desc": "Rigging Eyelet M8", "qty": 4}, {"desc": "Safety Chain", "qty": 4}, {"desc": "Cable Audio Insert", "qty": 2}, {"desc": "Cable Power C13 IEC Kettle 2m", "qty": 1}, {"desc": "iPad 4 Black 32GB", "qty": 1}, {"desc": "PoE Injector Universal IEC Powered", "qty": 1}, {"desc": "Router TP-Link TL-R860 8 Port - DSL", "qty": 1}, {"desc": "Wi-Fi Access Point Internal Ruckus 7363", "qty": 1}, {"desc": "Metalwork", "qty": 1}]}, {"title": "02) 3x Flying Hollow Squares (8m x 8m) (6m x 6m) (4m x 4m)", "items": [{"desc": "Cable Fibre SM (OS1/OS2) Duplex LC > LC 5m", "qty": 16}, {"desc": "Euro Reg Safety Chain (Black)", "qty": 4}, {"desc": ".LED Display Controller Novastar MX40 Pro", "qty": 2}, {"desc": "CTV10-S Novastar", "qty": 4}, {"desc": "Rigging 3 1/4 Tonne Shackle", "qty": 40}, {"desc": "GAK FLEX/ ORPTECH 2m Round Sling Steel", "qty": 3}, {"desc": "UPAD4 1.9mm HOB Straight Panel", "qty": 106}, {"desc": "UPAD4-C 1.9mm HOB Corner Panel", "qty": 4}, {"desc": "Ali Bar 0.5m (Black)", "qty": 36}, {"desc": "AV Stumpfl Pixera Quad Server License", "qty": 1}, {"desc": "HEOE Fixed Length, 6mm (0.4t) SWR @ 6m", "qty": 36}, {"desc": "Reutlinger to Half Coupler - Black for 6mm SWR", "qty": 36}, {"desc": "compatibles 45", "qty": 0}, {"desc": "500kg SWL 72", "qty": 0}, {"desc": "VIOSO Anystation Integrate x4", "qty": 1}]}, {"title": "03) 16.5 x 5.5m Logo & Curved LED (335 Panels Total)", "items": [{"desc": ".200m Quad LC Fibre Distribution Kit", "qty": 6}, {"desc": "LED Aperture Brackets", "qty": 100}, {"desc": "M10 Bolt (30mm)", "qty": 200}, {"desc": "MCTRL 4K LED Controller", "qty": 8}, {"desc": "Pixera Zero Dual Media Server", "qty": 1}, {"desc": "Rackmount Pixera two Media Server", "qty": 2}, {"desc": "UPAD4-C Straight Latch", "qty": 65}, {"desc": "UPAD4 1.9mm HOB Straight Panel", "qty": 235}, {"desc": "UPAD4-C 1.9mm HOB Corner Panel", "qty": 81}, {"desc": "UPAD4-S 1.9mm HOB Curve Panel", "qty": 65}, {"desc": "27\" LG 27US500-W 4K UI-2", "qty": 1}, {"desc": "Display Port 4-Way DA 4K", "qty": 4}, {"desc": "Amplifier 1/8 4", "qty": 0}, {"desc": "HDMI2.0 male/male cable, black, 3m", "qty": 45}, {"desc": "Combo 1", "qty": 1}, {"desc": "Novastar CVT4K-S Fibre Converter", "qty": 6}, {"desc": "UPAD4-C Straight Catch", "qty": 25}, {"desc": "UPAD4-C Straight Latch", "qty": 1}, {"desc": "UPS Riello 1100VA Vision Rackmount", "qty": 1}]}, {"title": "04) LED Wall 1.9mm 1.5m x 2m", "items": [{"desc": "LED Aperture Brackets", "qty": 12}, {"desc": "M10 Bolt (30mm)", "qty": 12}, {"desc": "UPAD4 1.9mm Straight Panel", "qty": 32}]}, {"title": "05) Control Equipment", "items": [{"desc": "Camera Birddog P200 PTZ HD", "qty": 1}, {"desc": "Lightware 16x16 Matrix Switcher", "qty": 2}, {"desc": "SFP+ Novastar LR-SM 10G 1310nm 10km DDM", "qty": 1}, {"desc": "1310nm Full Duplex 1", "qty": 0}]}, {"title": "06) Ground Floor Demo (Corner of Booth)", "items": [{"desc": "85'' Screen Samsung UEDU7100 4k", "qty": 2}, {"desc": "Amplifier Lepy LP2024A+", "qty": 1}, {"desc": "Laptop Dell Precision 3591", "qty": 2}, {"desc": "Speaker Ceiling Adastra EC56V 5.25\"", "qty": 2}]}, {"title": "07) Demo Room 1", "items": [{"desc": "55'' Samsung AU7100 4k", "qty": 2}, {"desc": "Amplifier Lepy LP2024A+", "qty": 2}, {"desc": ".Apple TV 4k", "qty": 1}, {"desc": "Laptop Dell Precision 3591", "qty": 3}, {"desc": "Accessories PC Audio Balance Box", "qty": 1}, {"desc": "Presentation Mouse Logitech", "qty": 1}, {"desc": "Presentation Mouse Logitech R400", "qty": 1}, {"desc": "Speaker Ceiling Adastra EC56V 5.25\"", "qty": 2}, {"desc": "Remote Samsung", "qty": 1}, {"desc": "Module & 4k Swit 1", "qty": 0}]}, {"title": "08) Screen on Pilar (Podcast)", "items": [{"desc": "43'' Screen Samsung SMHG43AU800EE 4K", "qty": 1}, {"desc": "Lindy KVM 12v PSU", "qty": 1}]}, {"title": "09) Amdocs & Co", "items": [{"desc": "43'' Touchscreen Iiyama T4362AS-B1", "qty": 4}, {"desc": "Amplifier Lepy LP2024A+", "qty": 4}, {"desc": "Laptop Dell Precision 3591", "qty": 4}, {"desc": "Accessories PXB Balance Box", "qty": 1}, {"desc": "Speaker Ceiling Adastra EC56V 5.25\"", "qty": 4}]}, {"title": "11) Meeting Rooms (x5)", "items": [{"desc": "55\" Screen Panasonic TX-55DX650B Silver 4K", "qty": 4}, {"desc": "65\" Screen Samsung UE65AU7020", "qty": 1}, {"desc": "Dongle Anker USB C - HDMI,Cat 5,USB A/C", "qty": 3}, {"desc": "Dongle UGREEN USB C - HDMI,Cat 5,USB A/C", "qty": 2}]}, {"title": "12) CEO Room", "items": [{"desc": "70\" Screen Samsung AU7100", "qty": 1}, {"desc": "82\" Screen Samsung UE82NU8000", "qty": 1}, {"desc": "82\" not required anymore", "qty": 0}]}, {"title": "13) Upstairs Meeting Rooms (x3)", "items": [{"desc": "55\" Screen Panasonic TX-55DX600B Black 4K", "qty": 3}, {"desc": "Dongle Anker USB C - HDMI,Cat 5,USB A/C", "qty": 3}]}, {"title": "14) Podcast Screen & Lighting", "items": [{"desc": "49\" Screen Samsung UE49NU7100 4K", "qty": 1}]}, {"title": "15) Content Team 24\" Screens", "items": [{"desc": "24\" Screen iiyama E2482HS-B1", "qty": 4}]}, {"title": "16) Network Cable", "items": [{"desc": ".Cat5 Cable Box 305m", "qty": 10}, {"desc": "RJ45 CAT5e Glass Ends 50 pack IT", "qty": 1}]}, {"title": "18) LED Cube Pre Build & Hollow Squares Pre Build", "items": [{"desc": "Pre-Production Day", "qty": 1}]}, {"title": "19) Spares & Large Wall Chasis", "items": [{"desc": "Amplifier Lepy LP2024A+", "qty": 4}, {"desc": "Dongle Anker USB C - HDMI,Cat 5,USB A/C", "qty": 9}, {"desc": "Dongle UGREEN USB C - HDMI,Cat 5,USB A/C", "qty": 1}, {"desc": "Lindy KVM 12v PSU", "qty": 1}, {"desc": "Lindy KVM 12v PSU", "qty": 4}, {"desc": "Laptop Dell Precision 3591", "qty": 4}, {"desc": "UPAD4-S 1.9mm HOB Curve Panel", "qty": 40}, {"desc": "UPAD4 2.6mm Straight Panel", "qty": 50}, {"desc": "Scaff Tower 2.5m Trap Platform", "qty": 1}, {"desc": "Scaff Tower Horizontal Brace 2.5m (RED)", "qty": 8}, {"desc": "Scaff Tower narrow 4 rung half frame", "qty": 2}, {"desc": "Scaff Tower narrow 8 rung", "qty": 2}, {"desc": "Scaff Tower Outrigger", "qty": 4}, {"desc": "Scaff Tower Wheel", "qty": 4}, {"desc": "43'' Screen Samsung QE43LS03BGUXXU 4k", "qty": 1}, {"desc": "49\" Screen Samsung UE49NU7100 4K", "qty": 1}, {"desc": "FC Site Box AV", "qty": 1}, {"desc": "PoE Injector Universal IEC Powered", "qty": 1}, {"desc": "Router TP-Link TL-R860 8 Port - DSL", "qty": 1}, {"desc": "Wi-Fi Access Point Internal Ruckus 7363", "qty": 1}, {"desc": "Cable Passive USB Extension 2m", "qty": 5}, {"desc": "Cable USB Extension Active - 5m", "qty": 5}, {"desc": "Cable USB Extension Active 10m", "qty": 5}, {"desc": "Cable USB Extension Active 20m", "qty": 3}, {"desc": "Cable USB Extension Passive - 5m", "qty": 4}, {"desc": "Cable Video DisplayPort 2m", "qty": 7}, {"desc": "Cable Video DisplayPort 5m", "qty": 5}, {"desc": "Cable Video DVI 10m", "qty": 5}, {"desc": "Cable Video DVI 2m", "qty": 7}, {"desc": "Cable Video DVI 5m", "qty": 7}, {"desc": "Cable Video HDMI 10m", "qty": 15}, {"desc": "Cable Video HDMI 2m", "qty": 10}, {"desc": "Cable Video HDMI 5m", "qty": 15}, {"desc": "Cable Video USB A > A", "qty": 5}, {"desc": "Cable Video USB A > B", "qty": 5}, {"desc": "FC Trunk 50kg", "qty": 1}, {"desc": "43'' Screen Samsung SMHG43AU800EE 4K", "qty": 1}, {"desc": "Cable Power 13A 4 way 2m", "qty": 1}, {"desc": "Cable Power C7 IEC Figure of 8 5m", "qty": 1}, {"desc": "Cable Video HDMI 5m", "qty": 1}, {"desc": "Remote Samsung", "qty": 1}, {"desc": "LED Aluvision Vacuum Module Removal Tool", "qty": 1}, {"desc": "Nick Beresford - Production Case", "qty": 1}, {"desc": "PSU  Absen Vacuum Module Removal Tool", "qty": 1}, {"desc": "UPAD4 2.6mm Straight Panel", "qty": 1}]}, {"title": "21) Pixel Hue, Small Wi-Fi Kit & 63A 3Ph Distro", "items": [{"desc": ".Bubble Wrap Roll", "qty": 0}, {"desc": ".P10 Pixel Hue Switcher", "qty": 1}, {"desc": "PoE Injector Universal IEC Powered", "qty": 1}, {"desc": "RJ45 CAT5e Glass Ends 50 pack IT", "qty": 1}, {"desc": "Router TP-Link TL-R860 8 Port - DSL", "qty": 1}, {"desc": "Wi-Fi Access Point Internal Ruckus 7363", "qty": 1}]}, {"title": "22) Additional Kit", "items": [{"desc": "LED 49\" LG 49UT640S0ZA Black", "qty": 5}, {"desc": "Amplifier Lepy LP2024A+", "qty": 1}, {"desc": "Media Player MyPin 4k", "qty": 4}, {"desc": "PSU Media Player MyPin 4k", "qty": 4}, {"desc": "Remote Media PlayerMyPin 4k", "qty": 4}, {"desc": "Sensor Media Player MyPIN", "qty": 4}, {"desc": "USB Memory Stick 8GB WH", "qty": 4}, {"desc": "Microphone Lecturn/Table AKG GN30 Wired", "qty": 1}, {"desc": "Mixing Desk Soundcraft Spirit Notepad 4ch", "qty": 1}, {"desc": "Accessories PXB Balance Box", "qty": 1}, {"desc": "Speaker Ceiling Adastra EC56V 5.25\"", "qty": 2}, {"desc": "Stream Deck Mini Elgato", "qty": 3}, {"desc": "Cost of Sales - Unistrut", "qty": 1}, {"desc": "8 x LC Multim 6", "qty": 0}, {"desc": "Gefen EXT-UHD600 HDMI Distribution", "qty": 4}, {"desc": "HDMI 2.0 3m Cable", "qty": 45}, {"desc": "Neutrik OpticalCON MTP12 Multimode 100m", "qty": 6}]}, {"title": "23) Touchscreens", "items": [{"desc": "UPAD4 1.9mm HOB Straight Panel", "qty": 5}, {"desc": "UPAD4 1.9mm HOB Straight Panel", "qty": 1}, {"desc": "UPAD4-C 1.9mm HOB Corner Panel", "qty": 17}, {"desc": "Ladder Step Ladder Yellow 1.12m", "qty": 1}, {"desc": "Ladder Zarges 40230 12 Rung (3.6m - 8.6m)", "qty": 1}, {"desc": "Cable Power C13 IEC Kettle 2m", "qty": 1}, {"desc": "Router pfSense Netgate SG-3100 IP Gateway", "qty": 1}, {"desc": "Wi-Fi Access Point Internal Ruckus 7363", "qty": 1}]}];
+const STORAGE_KEY = "amdocs_unload_checked_v2";
 
-const LS_KEY = "amdocs_unload_ticks_v2";
-let ticks = {};
-
-function loadTicks(){
-  try{ ticks = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; }
-  catch(e){ ticks = {}; }
-}
-function saveTicks(){ localStorage.setItem(LS_KEY, JSON.stringify(ticks)); }
-
-function uid(section, idx){ return section + "::__" + idx; }
-
-function escapeHtml(s){
-  return (s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function esc(s) {
+  return (s ?? "").toString()
+    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#39;");
 }
 
-function build(){
+function loadChecked() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+  } catch(e) {
+    return new Set();
+  }
+}
+function saveChecked(set) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+}
+
+const checked = loadChecked();
+
+function makeId(secTitle, idx) {
+  // stable-ish id
+  return (secTitle + "||" + idx).replaceAll(/\s+/g," ").trim();
+}
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
   const app = document.getElementById("app");
   app.innerHTML = "";
-  const query = (document.getElementById("q").value || "").trim().toLowerCase();
 
-  let total=0, checked=0, shown=0, shownChecked=0;
+  let total = 0, done = 0;
 
-  DATA.forEach(sec => {
-    const secId = sec.section;
-    const items = sec.items.map((it, i) => ({...it, _id: uid(secId, i)}));
+  for (const sec of SECTIONS) {
+    const items = [];
+    sec.items.forEach((it, idx) => {
+      const id = makeId(sec.title, idx);
+      const hit = !q || (it.desc.toLowerCase().includes(q));
+      if (!hit) return;
+      items.push({...it, id});
+    });
+    // If searching and no hits in this section, skip it
+    if (q && items.length === 0) continue;
 
-    const filtered = query
-      ? items.filter(it => (it.desc||"").toLowerCase().includes(query))
-      : items;
+    // Count totals based on full section, not filtered
+    for (let i=0;i<sec.items.length;i++) {
+      total++;
+      if (checked.has(makeId(sec.title, i))) done++;
+    }
 
-    total += items.length;
-    items.forEach(it => { if (ticks[it._id]) checked++; });
-
-    shown += filtered.length;
-    filtered.forEach(it => { if (ticks[it._id]) shownChecked++; });
-
-    if(filtered.length===0) return;
-
-    const det = document.createElement("details");
-    det.open = !query; // auto-open when searching
-
-    const sum = document.createElement("summary");
+    const details = document.createElement("details");
+    details.open = !q; // open when searching
+    const summary = document.createElement("summary");
 
     const left = document.createElement("div");
-    left.innerHTML = `<span class="secTitle">${escapeHtml(sec.section)}</span><span class="pill">${filtered.length} item(s)</span>`;
+    left.innerHTML = `<div class="secTitle">${esc(sec.title)}</div>
+                      <div class="secMeta"><span data-sec="${esc(sec.title)}"></span></div>`;
 
     const right = document.createElement("div");
     right.className = "secMeta";
-    const secChecked = filtered.filter(it=>ticks[it._id]).length;
-    right.textContent = `${secChecked}/${filtered.length} checked`;
+    // placeholder; filled after items render
+    right.textContent = "";
 
-    sum.appendChild(left);
-    sum.appendChild(right);
-    det.appendChild(sum);
+    summary.appendChild(left);
+    summary.appendChild(right);
+    details.appendChild(summary);
 
     const wrap = document.createElement("div");
     wrap.className = "items";
 
-    filtered.forEach(it => {
+    const useList = q ? items : sec.items.map((it, idx)=>({...it, id: makeId(sec.title, idx)}));
+
+    useList.forEach((it, idx) => {
       const row = document.createElement("div");
       row.className = "item";
+      if (checked.has(it.id)) row.classList.add("checked");
 
       const cb = document.createElement("input");
       cb.type = "checkbox";
-      cb.checked = !!ticks[it._id];
+      cb.checked = checked.has(it.id);
       cb.addEventListener("change", () => {
-        if (cb.checked) ticks[it._id] = 1;
-        else delete ticks[it._id];
-        saveTicks();
-        build();
+        if (cb.checked) checked.add(it.id); else checked.delete(it.id);
+        saveChecked(checked);
+        row.classList.toggle("checked", cb.checked);
+        updateCounts();
       });
 
       const qty = document.createElement("div");
-      qty.className="qty";
-      qty.textContent = it.qty;
+      qty.className = "qty";
+      qty.textContent = it.qty ?? "";
 
       const desc = document.createElement("div");
-      desc.className = "desc" + (cb.checked ? " checked" : "");
+      desc.className = "desc";
       desc.textContent = it.desc;
 
       row.appendChild(cb);
@@ -154,24 +160,33 @@ function build(){
       wrap.appendChild(row);
     });
 
-    det.appendChild(wrap);
-    app.appendChild(det);
-  });
+    details.appendChild(wrap);
+    app.appendChild(details);
 
-  const pct = total ? Math.round((checked/total)*100) : 0;
-  document.getElementById("bar").style.width = pct + "%";
-  document.getElementById("progLabel").textContent = `${checked} / ${total} checked (${pct}%)`;
-
-  const f = document.getElementById("filteredLabel");
-  if(query){
-    const fpct = shown ? Math.round((shownChecked/shown)*100) : 0;
-    f.textContent = `Filter: ${shownChecked}/${shown} checked (${fpct}%)`;
-  } else {
-    f.textContent = "";
+    // set per-section count (based on full section)
+    const secTotal = sec.items.length;
+    let secDone = 0;
+    for (let i=0;i<sec.items.length;i++) if (checked.has(makeId(sec.title, i))) secDone++;
+    right.textContent = `${secDone}/${secTotal} checked`;
   }
+
+  // If no sections show (search miss), show helper
+  if (app.children.length === 0) {
+    const p = document.createElement("div");
+    p.style.color = "var(--muted)";
+    p.style.padding = "14px 2px";
+    p.textContent = "No matches. Try a different search term.";
+    app.appendChild(p);
+  }
+
+  document.getElementById("overall").textContent = `${done} / ${total} checked`;
 }
 
-document.getElementById("q").addEventListener("input", build);
+function updateCounts() {
+  // re-render counts without rebuilding full DOM (simple approach: rerender)
+  render();
+}
+
 document.getElementById("expand").addEventListener("click", () => {
   document.querySelectorAll("details").forEach(d => d.open = true);
 });
@@ -179,34 +194,32 @@ document.getElementById("collapse").addEventListener("click", () => {
   document.querySelectorAll("details").forEach(d => d.open = false);
 });
 document.getElementById("reset").addEventListener("click", () => {
-  if(confirm("Reset ALL ticks on this device?")) {
-    ticks = {};
-    saveTicks();
-    build();
-  }
+  if (!confirm("Reset all ticks on this device?")) return;
+  checked.clear();
+  saveChecked(checked);
+  render();
 });
 document.getElementById("export").addEventListener("click", () => {
-  const rows = [["Section","Qty","Description"]];
-  DATA.forEach(sec => {
-    sec.items.forEach((it,i) => {
-      const id = uid(sec.section, i);
-      if(ticks[id]) rows.push([sec.section, String(it.qty), it.desc]);
+  const rows = [["section","qty","description"]];
+  for (const sec of SECTIONS) {
+    sec.items.forEach((it, idx) => {
+      const id = makeId(sec.title, idx);
+      if (checked.has(id)) rows.push([sec.title, String(it.qty ?? ""), it.desc]);
     });
-  });
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], {type:"text/csv"});
   const a = document.createElement("a");
-  a.href = url;
+  a.href = URL.createObjectURL(blob);
   a.download = "amdocs_unload_checked.csv";
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
 });
 
-loadTicks();
-build();
+document.getElementById("q").addEventListener("input", () => render());
+
+render();
 </script>
 </body>
 </html>
